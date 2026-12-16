@@ -1,0 +1,44 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      network: host
+    container_name: bu_akademik_backend
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-0}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,10.10.10.102,148.135.181.253,buavts.yaztasarim.com.tr}
+      POSTGRES_DB: ${POSTGRES_DB:-belekuni}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_HOST: ${POSTGRES_HOST:-10.10.10.118}
+      POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+      POSTGRES_SSLMODE: ${POSTGRES_SSLMODE:-require}
+      POSTGRES_SCHEMA: ${POSTGRES_SCHEMA:-belek_academic}
+      POSTGRES_CONN_MAX_AGE: "0"
+      GUNICORN_WORKERS: "2"
+      GUNICORN_THREADS: "4"
+      RUN_MIGRATIONS: "0"
+      RUN_SEED: "0"
+      BACKEND_PORT: "4000"
+      REQUIRE_ADMIN_APPROVAL_ON_REGISTER: ${REQUIRE_ADMIN_APPROVAL_ON_REGISTER:-1}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-https://buavts.yaztasarim.com.tr,http://148.135.181.253:3002,http://10.10.10.102:3000,http://localhost:3000}
+      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-https://buavts.yaztasarim.com.tr,http://148.135.181.253:3002,http://148.135.181.253:4002,http://10.10.10.102:3000}
+
+  frontend:
+    build:
+      context: ./frontend
+      network: host
+    container_name: bu_akademik_frontend
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      NGINX_PORT: "3000"
+      API_UPSTREAM: http://127.0.0.1:4000
+    depends_on:
+      - backend
