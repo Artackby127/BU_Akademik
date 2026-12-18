@@ -192,7 +192,7 @@ export default function ActivityCard({ category, item, showOwner = true, showVer
     <div className="card">
       {item.verification_status === "Doğrulandı" && (
         <div style={{ marginBottom: 8 }}>
-          <span className="badge badge-teal">
+          <span className="badge badge-info">
             <ShieldCheck size={12} />
             Kurum Doğrulamalı
           </span>

@@ -831,7 +831,7 @@ export default function DashboardPage() {
                         style={{
                           width: "100%",
                           height: `${Math.max(18, (yp.count / maxYearlyCount) * 88)}px`,
-                          background: "linear-gradient(180deg, var(--teal-600), var(--navy-900))",
+                          background: "linear-gradient(180deg, var(--primary-light), var(--primary))",
                           borderRadius: "6px 6px 0 0",
                         }}
                       />
@@ -896,7 +896,7 @@ export default function DashboardPage() {
                     <div key={item.id} style={{ position: "relative" }}>
                       <ActivityCard category={activeSection} item={item} showOwner={false} showVerificationNote={true} />
                       <div style={{ position: "absolute", top: 16, right: 16, display: "flex", gap: 8, alignItems: "center" }}>
-                        <span className={`badge ${item.is_public ? "badge-teal" : "badge-amber"}`}>
+                        <span className={`badge ${item.is_public ? "badge-info" : "badge-amber"}`}>
                           {item.is_public ? (
                             <>
                               <Eye size={12} /> Açık
@@ -1239,7 +1239,7 @@ export default function DashboardPage() {
                         {u.profile?.title ? `${u.profile.title} ` : ""}
                         {u.full_name} <span style={{ fontWeight: 400, color: "var(--text-light)" }}>({u.username})</span>
                       </span>
-                      <span className={`badge ${u.is_active ? "badge-teal" : "badge-amber"}`}>
+                      <span className={`badge ${u.is_active ? "badge-info" : "badge-amber"}`}>
                         {u.is_active ? "Aktif" : "Onay Bekliyor / Pasif"}
                       </span>
                     </div>
@@ -1340,7 +1340,7 @@ export default function DashboardPage() {
                         <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                           <span className="badge badge-navy">{item.category_label}</span>
                           <span className="badge">{item.owner_title ? `${item.owner_title} ` : ""}{item.owner_name}</span>
-                          <span className={`badge ${item.verification_status === "Doğrulandı" ? "badge-teal" : item.verification_status === "Düzeltme Gerekli" ? "badge-amber" : ""}`}>
+                          <span className={`badge ${item.verification_status === "Doğrulandı" ? "badge-info" : item.verification_status === "Düzeltme Gerekli" ? "badge-amber" : ""}`}>
                             {item.verification_status}
                           </span>
                         </div>

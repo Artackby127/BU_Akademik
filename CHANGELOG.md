@@ -2,6 +2,13 @@
 
 Bu projede [Semantic Versioning (SemVer)](https://semver.org/) standardı (`MAJOR.MINOR.PATCH`) takip edilir.
 
+## [1.1.0] - 2026-12-18
+
+### Değiştirilenler ve Eklenenler
+- **Kurumsal Kimlik Renk Paleti:** Açık tema (`#f6f4f3`, `#ffffff`, `#b3261e`) ve Koyu tema (`#07080c`, `#d4af6a`, `#e5484d`) ile önem düzeyi renkleri (`#7a1612`, `#dc2626`, `#f59e0b`, `#2563eb`, `#16a34a`) güncellendi.
+- **Tema Geçiş Desteği:** Üst gezinme çubuğuna (`Navbar`) Açık/Koyu tema değiştirici ve tarayıcı tercihi kalıcılığı (`localStorage`) eklendi.
+- **Hero Gradyan Yumuşatma:** Hero alanının alt kenar çizgisi kaldırılarak iki tema için çok duraklı dikey zemin geçişi ve koyu temada tam genişlikli kızıl hero gradyanı uygulandı.
+
 ## [1.0.0] - 2026-12-16
 
 ### Eklenenler

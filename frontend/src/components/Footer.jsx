@@ -10,7 +10,7 @@ export default function Footer() {
         style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 16 }}
       >
         <div>
-          <strong style={{ color: "#ffffff", display: "block", marginBottom: 4 }}>
+          <strong style={{ color: "var(--header-text)", display: "block", marginBottom: 4 }}>
             BU Akademik — Akademik Veri Yönetim Sistemi (v{APP_VERSION})
           </strong>
           <span>
